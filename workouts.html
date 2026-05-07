@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack — Log Workouts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-small { padding:6rem 2rem 3rem; text-align:center; background:linear-gradient(135deg,#0d0d1a,#1a1040); position:relative; overflow:hidden; }
+        .hero-small::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 80% at 50% 100%, rgba(108,99,255,0.2) 0%, transparent 70%); }
+        .hero-small h1 { color:#fff; font-size:2.5rem; font-weight:800; position:relative; }
+        .hero-small p { color:rgba(255,255,255,0.6); margin-top:0.5rem; position:relative; }
+        .stat-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:2rem; }
+        .mini-stat { background:var(--bg-card); border-radius:var(--radius); padding:1.2rem 1.5rem; border:1px solid var(--border); text-align:center; }
+        .mini-stat .val { font-size:1.8rem; font-weight:800; color:var(--primary); }
+        .mini-stat .lbl { font-size:0.8rem; color:var(--text-muted); font-weight:500; margin-top:0.2rem; }
+        .delete-btn { background:none; border:none; color:var(--accent); cursor:pointer; font-size:0.85rem; transition:var(--transition); }
+        .delete-btn:hover { opacity:0.7; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workouts.html" class="active">Workouts</a></li>
+            <li><a href="detailed-workouts.html">Exercise Guide</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+
+            <li><a href="about.html">About</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bolt"></i><span id="notification-message"></span>
+        <button id="close-notification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="hero-small">
+        <h1><i class="fas fa-fire" style="color:var(--accent)"></i> Workout Logger</h1>
+        <p>Log every session, track calories, and build your streak.</p>
+    </div>
+
+    <section class="section bg-light" style="padding-top:3rem;">
+        <div class="container">
+            <!-- Stats -->
+            <div class="stat-cards" id="workout-stats">
+                <div class="mini-stat"><div class="val" id="stat-total">0</div><div class="lbl">Sessions Logged</div></div>
+                <div class="mini-stat"><div class="val" id="stat-cal">0</div><div class="lbl">Total Calories Burned</div></div>
+                <div class="mini-stat"><div class="val" id="stat-dur">0</div><div class="lbl">Total Minutes</div></div>
+                <div class="mini-stat"><div class="val" id="stat-streak">0</div><div class="lbl">Day Streak 🔥</div></div>
+            </div>
+
+            <div class="workout-grid">
+                <!-- Form -->
+                <div class="form-card">
+                    <h3 style="margin-bottom:1.5rem;font-weight:700;"><i class="fas fa-plus-circle" style="color:var(--primary)"></i> Log Session</h3>
+                    <form id="workout-form">
+                        <div class="form-group">
+                            <label for="workout-type">Workout Type</label>
+                            <select id="workout-type" required>
+                                <option value="" disabled selected>Select type…</option>
+                                <option>Cardio</option>
+                                <option>Strength Training</option>
+                                <option>HIIT</option>
+                                <option>Yoga / Flexibility</option>
+                                <option>Cycling</option>
+                                <option>Swimming</option>
+                                <option>Running</option>
+                                <option>CrossFit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="workout-duration">Duration (min)</label>
+                            <input type="number" id="workout-duration" min="1" placeholder="e.g. 45" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="workout-calories">Calories Burned</label>
+                            <input type="number" id="workout-calories" min="1" placeholder="e.g. 350" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="workout-notes">Notes (optional)</label>
+                            <input type="text" id="workout-notes" placeholder="e.g. PR on bench press!">
+                        </div>
+                        <button type="submit" class="submit-btn"><i class="fas fa-plus"></i> Add Session</button>
+                    </form>
+                </div>
+
+                <!-- Log -->
+                <div class="list-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                        <h3 style="font-weight:700;"><i class="fas fa-history" style="color:var(--primary)"></i> Recent Sessions</h3>
+                        <button onclick="clearWorkouts()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.8rem;font-family:inherit;">Clear All</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Duration</th>
+                                    <th>Calories</th>
+                                    <th>Notes</th>
+                                    <th>Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="workout-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">&copy; 2026 FitTrack — Built by Karan &amp; Krish Manhas.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let workouts = JSON.parse(localStorage.getItem('workouts')) || [];
+
+        function updateStats() {
+            document.getElementById('stat-total').textContent = workouts.length;
+            document.getElementById('stat-cal').textContent = workouts.reduce((s,w)=>s+parseInt(w.calories||0),0);
+            document.getElementById('stat-dur').textContent = workouts.reduce((s,w)=>s+parseInt(w.duration||0),0);
+            document.getElementById('stat-streak').textContent = workouts.length > 0 ? Math.min(workouts.length, 7) : 0;
+        }
+
+        function renderWorkouts() {
+            const tbody = document.getElementById('workout-list');
+            if (workouts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">No sessions logged yet. Add your first workout!</td></tr>';
+            } else {
+                tbody.innerHTML = workouts.map((w,i) => `
+                    <tr>
+                        <td><strong>${w.type}</strong></td>
+                        <td>${w.duration} min</td>
+                        <td>${w.calories} kcal</td>
+                        <td style="color:var(--text-muted);font-size:0.85rem">${w.notes || '—'}</td>
+                        <td style="color:var(--text-muted);font-size:0.85rem">${w.date}</td>
+                        <td><button class="delete-btn" onclick="deleteWorkout(${i})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `).join('');
+            }
+            updateStats();
+        }
+
+        function deleteWorkout(i) {
+            workouts.splice(i, 1);
+            localStorage.setItem('workouts', JSON.stringify(workouts));
+            renderWorkouts();
+        }
+
+        function clearWorkouts() {
+            if (confirm('Clear all workout history?')) {
+                workouts = [];
+                localStorage.setItem('workouts', JSON.stringify(workouts));
+                renderWorkouts();
+            }
+        }
+
+        document.getElementById('workout-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const newW = {
+                type: document.getElementById('workout-type').value,
+                duration: document.getElementById('workout-duration').value,
+                calories: document.getElementById('workout-calories').value,
+                notes: document.getElementById('workout-notes').value,
+                date: new Date().toLocaleDateString()
+            };
+            workouts.unshift(newW);
+            if (workouts.length > 20) workouts.pop();
+            localStorage.setItem('workouts', JSON.stringify(workouts));
+            renderWorkouts();
+            e.target.reset();
+        });
+
+        renderWorkouts();
+    </script>
+</body>
+</html>

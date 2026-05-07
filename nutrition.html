@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack — Nutrition Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-small { padding:6rem 2rem 3rem; text-align:center; background:linear-gradient(135deg,#0d0d1a,#1a1040); position:relative; overflow:hidden; }
+        .hero-small::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 80% at 50% 100%, rgba(67,233,123,0.15) 0%, transparent 70%); }
+        .hero-small h1 { color:#fff; font-size:2.5rem; font-weight:800; position:relative; }
+        .hero-small p { color:rgba(255,255,255,0.6); margin-top:0.5rem; position:relative; }
+        .nutrition-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.5rem; }
+        .food-card {
+            background:var(--bg-card); border-radius:var(--radius); overflow:hidden;
+            border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:var(--transition);
+        }
+        .food-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(67,233,123,0.3); }
+        .food-img { height:180px; background-size:cover; background-position:center; position:relative; }
+        .food-img-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 50%); }
+        .food-info { padding:1.3rem; }
+        .food-info h3 { font-weight:700; margin-bottom:0.3rem; }
+        .food-info p { color:var(--text-muted); font-size:0.85rem; margin-bottom:0.9rem; }
+        .macro-row { display:flex; gap:0.5rem; flex-wrap:wrap; }
+        .macro-chip { padding:0.25rem 0.7rem; border-radius:99px; font-size:0.75rem; font-weight:700; }
+        .macro-protein { background:rgba(108,99,255,0.15); color:var(--primary); }
+        .macro-carb { background:rgba(255,165,0,0.15); color:#e67e00; }
+        .macro-fat { background:rgba(255,101,132,0.15); color:var(--accent); }
+        .macro-cal { background:rgba(67,233,123,0.15); color:#2db866; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="detailed-workouts.html">Exercise Guide</a></li>
+            <li><a href="nutrition.html" class="active">Nutrition</a></li>
+
+            <li><a href="about.html">About</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bolt"></i><span id="notification-message"></span>
+        <button id="close-notification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="hero-small">
+        <h1><i class="fas fa-leaf" style="color:#43e97b"></i> Nutrition Guide</h1>
+        <p>Fuel your body right. High-protein foods to maximise muscle growth and recovery.</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="tabs" id="food-tabs">
+                <button class="tab-btn active" data-cat="all">All Foods</button>
+                <button class="tab-btn" data-cat="animal">Animal-Based</button>
+                <button class="tab-btn" data-cat="plant">Plant-Based</button>
+                <button class="tab-btn" data-cat="dairy">Dairy</button>
+                <button class="tab-btn" data-cat="supplement">Supplements</button>
+            </div>
+            <div class="nutrition-grid" id="food-grid"></div>
+        </div>
+    </section>
+
+    <!-- Macro Calculator -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag">Tools</div>
+                <h2>Daily Protein Calculator</h2>
+                <p>Find out exactly how much protein you need every day.</p>
+            </div>
+            <div style="max-width:500px;margin:0 auto;">
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="calc-weight">Body Weight (kg)</label>
+                        <input type="number" id="calc-weight" placeholder="e.g. 70" min="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-goal">Your Goal</label>
+                        <select id="calc-goal">
+                            <option value="1.6">Maintain muscle (1.6g/kg)</option>
+                            <option value="2.0">Build muscle (2.0g/kg)</option>
+                            <option value="2.4">Aggressive bulk (2.4g/kg)</option>
+                            <option value="1.2">Cut / fat loss (1.2g/kg)</option>
+                        </select>
+                    </div>
+                    <button class="submit-btn" onclick="calcProtein()"><i class="fas fa-calculator"></i> Calculate</button>
+                    <div id="calc-result" style="margin-top:1.5rem;text-align:center;display:none;">
+                        <p style="color:var(--text-muted);font-size:0.9rem;">Your daily protein target:</p>
+                        <p id="result-number" style="font-size:3rem;font-weight:800;color:var(--primary);line-height:1;">0g</p>
+                        <p id="result-meals" style="color:var(--text-muted);font-size:0.88rem;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">&copy; 2026 FitTrack — Built by Karan &amp; Krish Manhas.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const foods = [
+            { name:'Chicken Breast', cat:'animal', protein:31, carbs:0, fat:3.6, cal:165, img:'https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=600&auto=format&fit=crop', desc:'Lean, versatile, and packed with complete protein. The ultimate muscle-building staple.' },
+            { name:'Salmon', cat:'animal', protein:20, carbs:0, fat:13, cal:208, img:'https://images.unsplash.com/photo-1551186414-b22eb012a991?q=80&w=600&auto=format&fit=crop', desc:'Rich in protein and Omega-3 fatty acids, supporting muscle recovery and heart health.' },
+            { name:'Tuna', cat:'animal', protein:29, carbs:0, fat:1, cal:130, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop', desc:'Incredibly lean protein source. Perfect for cutting phases. High in selenium and B12.' },
+            { name:'Eggs', cat:'animal', protein:13, carbs:1, fat:11, cal:155, img:'https://images.unsplash.com/photo-1582169505937-b9992bd01ed9?q=80&w=600&auto=format&fit=crop', desc:'Complete protein with all essential amino acids. The bioavailability benchmark for all proteins.' },
+            { name:'Beef (Lean)', cat:'animal', protein:26, carbs:0, fat:15, cal:250, img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=600&auto=format&fit=crop', desc:'High in creatine and B12 for strength and energy. Opt for lean cuts like sirloin.' },
+            { name:'Lentils', cat:'plant', protein:9, carbs:20, fat:0.4, cal:116, img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop', desc:'Best plant protein with high fiber content. Slow-digesting carbs perfect for sustained energy.' },
+            { name:'Chickpeas', cat:'plant', protein:8.9, carbs:27, fat:2.6, cal:164, img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600&auto=format&fit=crop', desc:'Versatile legume rich in protein and complex carbs. Great for hummus or curries.' },
+            { name:'Tofu', cat:'plant', protein:8, carbs:2, fat:4, cal:76, img:'https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?q=80&w=600&auto=format&fit=crop', desc:'Excellent soy-based protein. Contains all amino acids and is naturally low in calories.' },
+            { name:'Edamame', cat:'plant', protein:11, carbs:10, fat:5, cal:121, img:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?q=80&w=600&auto=format&fit=crop', desc:'Young soybeans with impressive protein content and high in folate, vitamin K, and iron.' },
+            { name:'Greek Yogurt', cat:'dairy', protein:17, carbs:6, fat:0.7, cal:97, img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=600&auto=format&fit=crop', desc:'Strained yogurt with double the protein of regular yogurt. Packed with probiotics.' },
+            { name:'Cottage Cheese', cat:'dairy', protein:11, carbs:3.4, fat:4.5, cal:98, img:'https://images.unsplash.com/photo-1559561853-08451507cbe7?q=80&w=600&auto=format&fit=crop', desc:'High in casein, a slow-digesting protein ideal before sleep for overnight muscle repair.' },
+            { name:'Whey Protein', cat:'supplement', protein:80, carbs:5, fat:3, cal:370, img:'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=600&auto=format&fit=crop', desc:'The gold standard post-workout supplement. Fast-absorbing to kickstart muscle protein synthesis.' },
+            { name:'Casein Protein', cat:'supplement', protein:77, carbs:4, fat:2, cal:340, img:'https://images.unsplash.com/photo-1622484212850-eb596d769edc?q=80&w=600&auto=format&fit=crop', desc:'Slow-release protein perfect before bed. Prevents overnight muscle breakdown.' },
+        ];
+
+        function renderFoods(cat = 'all') {
+            const grid = document.getElementById('food-grid');
+            const list = cat === 'all' ? foods : foods.filter(f => f.cat === cat);
+            grid.innerHTML = list.map(f => `
+                <div class="food-card">
+                    <div class="food-img" style="background-image:url('${f.img}')">
+                        <div class="food-img-overlay"></div>
+                    </div>
+                    <div class="food-info">
+                        <h3>${f.name}</h3>
+                        <p>${f.desc}</p>
+                        <div class="macro-row">
+                            <span class="macro-chip macro-protein"><i class="fas fa-dumbbell"></i> ${f.protein}g protein</span>
+                            <span class="macro-chip macro-carb">${f.carbs}g carbs</span>
+                            <span class="macro-chip macro-fat">${f.fat}g fat</span>
+                            <span class="macro-chip macro-cal">${f.cal} kcal</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderFoods();
+        document.getElementById('food-tabs').addEventListener('click', e => {
+            if (!e.target.classList.contains('tab-btn')) return;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderFoods(e.target.dataset.cat);
+        });
+
+        function calcProtein() {
+            const w = parseFloat(document.getElementById('calc-weight').value);
+            const mult = parseFloat(document.getElementById('calc-goal').value);
+            if (!w || w < 30) { alert('Please enter a valid weight.'); return; }
+            const total = Math.round(w * mult);
+            document.getElementById('result-number').textContent = total + 'g';
+            document.getElementById('result-meals').textContent = `≈ ${Math.round(total / 4)}g per meal across 4 meals`;
+            document.getElementById('calc-result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

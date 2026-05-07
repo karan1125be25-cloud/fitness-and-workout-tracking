@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack — Your Premium Fitness Companion</title>
+    <meta name="description" content="Track workouts, set goals, follow nutrition plans and join a community with FitTrack.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="detailed-workouts.html">Exercise Guide</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+
+            <li><a href="about.html">About</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+            <button id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+            <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bolt"></i>
+        <span id="notification-message">Welcome to FitTrack!</span>
+        <button id="close-notification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge animate-in"><i class="fas fa-fire"></i> #1 Fitness Tracking App</div>
+            <h1 class="animate-in animate-delay-1">
+                Track. Train.<br><span class="highlight">Transform.</span>
+            </h1>
+            <p class="animate-in animate-delay-2">
+                The premium fitness platform that turns your daily effort into measurable results.
+                Log workouts, track goals, and stay motivated with a community that pushes you forward.
+            </p>
+            <div class="hero-buttons animate-in animate-delay-3">
+                <a href="signup.html" class="cta-button"><i class="fas fa-rocket"></i> Get Started Free</a>
+                <a href="workouts.html" class="cta-button-outline"><i class="fas fa-play"></i> Log Workout</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item animate-in">
+            <span class="number" data-target="12500">0</span>
+            <span class="label"><i class="fas fa-users"></i> Active Members</span>
+        </div>
+        <div class="stat-item animate-in animate-delay-1">
+            <span class="number" data-target="98000">0</span>
+            <span class="label"><i class="fas fa-dumbbell"></i> Workouts Logged</span>
+        </div>
+        <div class="stat-item animate-in animate-delay-2">
+            <span class="number" data-target="340">0</span>
+            <span class="label"><i class="fas fa-fire"></i> Exercises Available</span>
+        </div>
+        <div class="stat-item animate-in animate-delay-3">
+            <span class="number" data-target="95">0</span>
+            <span class="label"><i class="fas fa-star"></i> % Satisfaction Rate</span>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag">Why FitTrack?</div>
+                <h2>Everything you need to reach<br>your fitness potential</h2>
+                <p>Powerful tools, beautifully designed. Built for beginners and elite athletes alike.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <div class="feature-icon purple"><i class="fas fa-chart-line"></i></div>
+                    <h3>Smart Tracking</h3>
+                    <p>Log every set, rep, and calorie with our intuitive workout logger. See your progress in real-time.</p>
+                </div>
+                <div class="feature-card animate-in animate-delay-1">
+                    <div class="feature-icon green"><i class="fas fa-leaf"></i></div>
+                    <h3>Nutrition Guide</h3>
+                    <p>Access a curated database of protein-rich foods to fuel your muscle growth and recovery.</p>
+                </div>
+                <div class="feature-card animate-in animate-delay-2">
+                    <div class="feature-icon orange"><i class="fas fa-book-open"></i></div>
+                    <h3>Exercise Guide</h3>
+                    <p>Browse 340+ exercises with proper form instructions, muscle targets, and difficulty levels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag">Real Results</div>
+                <h2>Trusted by thousands of athletes</h2>
+                <p>Don't take our word for it — hear from our community.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-in">
+                    <div class="stars">★★★★★</div>
+                    <p>"FitTrack completely changed how I approach my workouts. The goal tracker is insanely motivating. Lost 12kg in 3 months!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">R</div>
+                        <div><div class="name">Rahul Sharma</div><div class="role">Lost 12kg · 4 months</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-in animate-delay-1">
+                    <div class="stars">★★★★★</div>
+                    <p>"The detailed exercise guide is a game-changer. As a beginner, I finally learned proper form and went from 0 to 50 pushups."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">P</div>
+                        <div><div class="name">Priya Nair</div><div class="role">Beginner → Intermediate</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-in animate-delay-2">
+                    <div class="stars">★★★★★</div>
+                    <p>"The nutrition page helped me hit my protein goals every day. Combined with the workout plans, I've gained 6kg of muscle."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">A</div>
+                        <div><div class="name">Arjun Mehta</div><div class="role">Gained 6kg muscle</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;text-align:center;">
+        <div class="container">
+            <h2 style="color:#fff;margin-bottom:1rem;">Ready to start your transformation?</h2>
+            <p style="opacity:0.8;margin-bottom:2rem;font-size:1.1rem;">Join 12,500+ members already crushing their fitness goals.</p>
+            <a href="signup.html" class="cta-button" style="background:#fff;color:var(--primary);box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+                <i class="fas fa-user-plus"></i> Create Free Account
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+                <p>The premium fitness tracking platform designed to help you achieve real, lasting results through data-driven training.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="workouts.html">Workouts</a></li>
+                    <li><a href="detailed-workouts.html">Exercise Guide</a></li>
+                    <li><a href="nutrition.html">Nutrition</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 FitTrack — Built by Karan &amp; Krish Manhas. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Animated counters
+        function animateCount(el, target) {
+            let start = 0;
+            const step = target / 80;
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); return; }
+                el.textContent = Math.floor(start).toLocaleString();
+            }, 20);
+        }
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target;
+                    animateCount(el, parseInt(el.dataset.target));
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.number[data-target]').forEach(el => observer.observe(el));
+
+        // Animate cards on scroll
+        const animObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.style.animationPlayState = 'running'; } });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.animate-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            animObserver.observe(el);
+        });
+    </script>
+</body>
+</html>

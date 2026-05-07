@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack — About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-small {
+            padding: 6rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #0d0d1a, #1a1040);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-small::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(108, 99, 255, 0.2) 0%, transparent 70%);
+        }
+
+        .hero-small h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .hero-small p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+            position: relative;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(108, 99, 255, 0.3);
+        }
+
+        .team-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-card .uid {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius);
+            padding: 3rem;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 3rem;
+        }
+
+        .mission-card h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-card p {
+            opacity: 0.85;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="detailed-workouts.html">Exercise Guide</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bolt"></i><span id="notification-message"></span>
+        <button id="close-notification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="hero-small">
+        <h1><i class="fas fa-users" style="color:var(--primary)"></i> About Us</h1>
+        <p>The team behind FitTrack — built with passion for fitness and technology.</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <!-- Mission -->
+            <div class="mission-card">
+                <h2>Our Mission</h2>
+                <p>To make fitness tracking accessible, beautiful, and motivating for everyone — from beginners to elite
+                    athletes. We believe data-driven training leads to real, lasting results.</p>
+            </div>
+
+            <!-- Team -->
+            <div class="section-header">
+                <div class="tag">The Team</div>
+                <h2>Meet the Builders</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">K</div>
+                    <h3>Karan</h3>
+                    <p class="uid"><i class="fas fa-id-badge"></i> UID: 2511981125</p>
+                    <div class="contact-info">
+                        <a href="tel:8580511973"><i class="fas fa-phone"></i> 8580511973</a>
+                        <span class="badge badge-primary" style="margin-top:0.5rem;">Lead Developer</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">K</div>
+                    <h3>Krish Manhas</h3>
+                    <p class="uid"><i class="fas fa-id-badge"></i> UID: 2511981138</p>
+                    <div class="contact-info">
+                        <a href="tel:9464217158"><i class="fas fa-phone"></i> 9464217158</a>
+                        <span class="badge badge-accent" style="margin-top:0.5rem;">UI / UX Designer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">&copy; 2026 FitTrack — Built by Karan &amp; Krish Manhas. All rights reserved.</div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

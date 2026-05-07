@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack — Exercise Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ex-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+        .ex-card {
+            background:var(--bg-card); border-radius:var(--radius); overflow:hidden;
+            border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:var(--transition);
+            cursor:pointer;
+        }
+        .ex-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(108,99,255,0.35); }
+        .ex-img { height:190px; background-size:cover; background-position:center; position:relative; }
+        .ex-img-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+            display:flex; align-items:flex-end; padding:1rem;
+        }
+        .diff-badge {
+            padding:0.25rem 0.7rem; border-radius:99px; font-size:0.72rem; font-weight:700;
+            text-transform:uppercase; letter-spacing:0.5px;
+        }
+        .diff-beginner { background:rgba(67,233,123,0.25); color:#43e97b; border:1px solid rgba(67,233,123,0.4); }
+        .diff-intermediate { background:rgba(255,165,0,0.25); color:#fbbf24; border:1px solid rgba(255,165,0,0.4); }
+        .diff-advanced { background:rgba(255,101,132,0.25); color:#ff6584; border:1px solid rgba(255,101,132,0.4); }
+        .ex-info { padding:1.3rem; }
+        .ex-info h3 { font-weight:700; margin-bottom:0.4rem; font-size:1rem; }
+        .ex-info p { color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin-bottom:0.9rem; }
+        .ex-meta { display:flex; gap:1rem; font-size:0.8rem; color:var(--text-muted); font-weight:500; flex-wrap:wrap; }
+        .ex-meta span { display:flex; align-items:center; gap:0.3rem; }
+        .ex-meta i { color:var(--primary); }
+        .hero-small {
+            padding:6rem 2rem 3rem; text-align:center;
+            background:linear-gradient(135deg,#0d0d1a,#1a1040);
+            position:relative; overflow:hidden;
+        }
+        .hero-small::before {
+            content:''; position:absolute; inset:0;
+            background:radial-gradient(ellipse 70% 80% at 50% 100%, rgba(108,99,255,0.2) 0%, transparent 70%);
+        }
+        .hero-small h1 { color:#fff; font-size:2.5rem; font-weight:800; position:relative; }
+        .hero-small p { color:rgba(255,255,255,0.6); margin-top:0.5rem; position:relative; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-dumbbell"></i> FitTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="detailed-workouts.html" class="active">Exercise Guide</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+
+            <li><a href="about.html">About</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bolt"></i><span id="notification-message"></span>
+        <button id="close-notification"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="hero-small">
+        <h1><i class="fas fa-book-open"></i> Exercise Guide</h1>
+        <p>Master your form with 20+ detailed exercises across every muscle group.</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="tabs" id="muscle-tabs">
+                <button class="tab-btn active" data-tab="all">All</button>
+                <button class="tab-btn" data-tab="chest">Chest</button>
+                <button class="tab-btn" data-tab="back">Back</button>
+                <button class="tab-btn" data-tab="legs">Legs</button>
+                <button class="tab-btn" data-tab="shoulders">Shoulders</button>
+                <button class="tab-btn" data-tab="arms">Arms</button>
+                <button class="tab-btn" data-tab="core">Core</button>
+                <button class="tab-btn" data-tab="cardio">Cardio</button>
+            </div>
+            <div class="ex-grid" id="exercise-grid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">&copy; 2026 FitTrack — Built by Karan &amp; Krish Manhas.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const exercises = [
+            { name:'Barbell Bench Press', group:'chest', diff:'intermediate', sets:'4 x 6-10', img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop', desc:'The king of chest exercises. Lie flat on bench, grip bar slightly wider than shoulder-width, lower to chest, press back up explosively.' },
+            { name:'Push-Up', group:'chest', diff:'beginner', sets:'3 x 15-20', img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=600&auto=format&fit=crop', desc:'Classic bodyweight move. Keep core tight, lower chest to ground, push back up. Scales from beginner to advanced.' },
+            { name:'Incline Dumbbell Press', group:'chest', diff:'intermediate', sets:'3 x 10-12', img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=600&auto=format&fit=crop', desc:'Targets upper chest. Set bench to 30-45°, press dumbbells up and slightly together at the top for a strong squeeze.' },
+            { name:'Cable Fly', group:'chest', diff:'beginner', sets:'3 x 12-15', img:'https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=600&auto=format&fit=crop', desc:'Isolates chest. Set cables at shoulder height, maintain slight elbow bend and bring hands together in a hugging motion.' },
+            { name:'Deadlift', group:'back', diff:'advanced', sets:'4 x 4-6', img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=600&auto=format&fit=crop', desc:'The ultimate posterior chain exercise. Drive through heels, keep back neutral, engage lats, lock hips out at top.' },
+            { name:'Pull-Up', group:'back', diff:'intermediate', sets:'3 x 8-12', img:'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?q=80&w=600&auto=format&fit=crop', desc:'Hang from bar, depress and retract scapula, pull chest to bar. Best bodyweight back builder.' },
+            { name:'Barbell Row', group:'back', diff:'intermediate', sets:'4 x 8-10', img:'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=600&auto=format&fit=crop', desc:'Hinge forward at hips, pull bar to lower chest with elbows tucked. Builds a thick, strong back.' },
+            { name:'Lat Pulldown', group:'back', diff:'beginner', sets:'3 x 12-15', img:'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=600&auto=format&fit=crop', desc:'Seated cable pull for lat width. Pull bar to upper chest, keep elbows pointing down throughout the movement.' },
+            { name:'Barbell Squat', group:'legs', diff:'advanced', sets:'4 x 5-8', img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?q=80&w=600&auto=format&fit=crop', desc:'Master lower body compound. Bar on traps, knees track toes, sit to parallel, drive through heels.' },
+            { name:'Romanian Deadlift', group:'legs', diff:'intermediate', sets:'3 x 10-12', img:'https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=600&auto=format&fit=crop', desc:'Hip hinge pattern to blast hamstrings. Keep bar close to legs, push hips back until you feel a deep stretch.' },
+            { name:'Leg Press', group:'legs', diff:'beginner', sets:'4 x 12-15', img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600&auto=format&fit=crop', desc:'Machine-based quad builder. Foot position determines target: high = hamstrings, low = quads.' },
+            { name:'Bulgarian Split Squat', group:'legs', diff:'advanced', sets:'3 x 10 each', img:'https://images.unsplash.com/photo-1549576490-b0b4831ef60a?q=80&w=600&auto=format&fit=crop', desc:'Rear foot elevated lunge. Challenges balance and hits quads, glutes, and hip flexors unilaterally.' },
+            { name:'Overhead Press', group:'shoulders', diff:'intermediate', sets:'4 x 6-10', img:'https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=600&auto=format&fit=crop', desc:'Press bar overhead from clavicle. Brace core, lock glutes, press bar in straight line. Essential shoulder mass builder.' },
+            { name:'Lateral Raise', group:'shoulders', diff:'beginner', sets:'4 x 15-20', img:'https://images.unsplash.com/photo-1550259979-ed79b48d2a30?q=80&w=600&auto=format&fit=crop', desc:'Isolates lateral deltoids for width. Slight forward lean, lead with elbows, control the descent.' },
+            { name:'Face Pull', group:'shoulders', diff:'beginner', sets:'3 x 15-20', img:'https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?q=80&w=600&auto=format&fit=crop', desc:'Rear delt and rotator cuff health. Pull rope to face height with external rotation at the end.' },
+            { name:'Barbell Curl', group:'arms', diff:'beginner', sets:'3 x 10-12', img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&auto=format&fit=crop', desc:'Classic bicep builder. Keep elbows stationary at sides, curl bar with supinated grip, squeeze at top.' },
+            { name:'Tricep Dip', group:'arms', diff:'intermediate', sets:'3 x 12-15', img:'https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?q=80&w=600&auto=format&fit=crop', desc:'Bodyweight or weighted. Keep torso upright, lower until arms at 90°, press back up to lockout.' },
+            { name:'Hammer Curl', group:'arms', diff:'beginner', sets:'3 x 12 each', img:'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?q=80&w=600&auto=format&fit=crop', desc:'Neutral grip curl for brachialis and forearm thickness. More arm size per rep than standard curl.' },
+            { name:'Plank', group:'core', diff:'beginner', sets:'3 x 60 sec', img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop', desc:'Full core engagement. Forearms on ground, body straight from head to heels, squeeze everything.' },
+            { name:'Ab Wheel Rollout', group:'core', diff:'advanced', sets:'3 x 10-15', img:'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop', desc:'Elite core exercise. Start kneeling, roll out until arms extended, use abs to pull back in. No lower back arch.' },
+            { name:'Hanging Leg Raise', group:'core', diff:'intermediate', sets:'3 x 12-15', img:'https://images.unsplash.com/photo-1565728744382-61accd4aa148?q=80&w=600&auto=format&fit=crop', desc:'Hang from bar, curl pelvis and raise legs to 90° or higher. Minimizes hip flexor dominance.' },
+            { name:'Running (HIIT)', group:'cardio', diff:'intermediate', sets:'20 min interval', img:'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop', desc:'High-intensity interval running: 30 sec sprint, 90 sec walk. Burns 2x more fat than steady-state.' },
+            { name:'Jump Rope', group:'cardio', diff:'beginner', sets:'3 x 3 min', img:'https://images.unsplash.com/photo-1599058917765-a780eda07a3e?q=80&w=600&auto=format&fit=crop', desc:'Full body cardio that improves coordination, footwork, and burns serious calories in short time.' },
+            { name:'Burpee', group:'cardio', diff:'advanced', sets:'4 x 15 reps', img:'https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=600&auto=format&fit=crop', desc:'Full body conditioning beast. Squat thrust to pushup to explosive jump. Zero equipment needed.' },
+        ];
+
+        function renderExercises(filter = 'all') {
+            const grid = document.getElementById('exercise-grid');
+            const list = filter === 'all' ? exercises : exercises.filter(e => e.group === filter);
+            grid.innerHTML = list.map(ex => `
+                <div class="ex-card">
+                    <div class="ex-img" style="background-image:url('${ex.img}')">
+                        <div class="ex-img-overlay">
+                            <span class="diff-badge diff-${ex.diff}">${ex.diff}</span>
+                        </div>
+                    </div>
+                    <div class="ex-info">
+                        <h3>${ex.name}</h3>
+                        <p>${ex.desc}</p>
+                        <div class="ex-meta">
+                            <span><i class="fas fa-redo"></i> ${ex.sets}</span>
+                            <span><i class="fas fa-layer-group"></i> ${ex.group.charAt(0).toUpperCase()+ex.group.slice(1)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderExercises();
+
+        document.getElementById('muscle-tabs').addEventListener('click', e => {
+            if (!e.target.classList.contains('tab-btn')) return;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderExercises(e.target.dataset.tab);
+        });
+    </script>
+</body>
+</html>
